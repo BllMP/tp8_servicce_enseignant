@@ -9,9 +9,11 @@ public class Enseignant extends Personne {
 
     // TODO : rajouter les autres méthodes présentes dans le diagramme UML
     private List<ServicePrevu> servicePrevus;
+    private List<Intervention> interventions;
     public Enseignant(String nom, String email) {
         super(nom, email);
         this.servicePrevus = new ArrayList<>();
+        this.interventions = new ArrayList<>();
     }
 
     /**
@@ -73,4 +75,7 @@ public class Enseignant extends Personne {
         servicePrevus.add(new ServicePrevu(ue, volumeCM, volumeTD, volumeTP));
     }
 
+    public boolean estEnSousService(){
+        return heuresPrevues() < 192;
+    }
 }

@@ -37,4 +37,46 @@ public class ChampollionJUnitTest {
 		
 	}
 	
+	@Test
+	public void testHeuresPrevuesCM() {
+		untel.ajouteEnseignement(uml, 10, 0, 0);
+
+		assertEquals(15, untel.heuresPrevues(),
+				"10h de CM doivent valoir 15h équivalent TD");
+	}
+
+	@Test
+	public void testHeuresPrevuesTP() {
+		untel.ajouteEnseignement(uml, 0, 0, 8);
+
+		assertEquals(6, untel.heuresPrevues(),
+				"8h de TP doivent valoir 6h équivalent TD");
+	}
+
+	@Test
+	public void testHeuresPrevuesPourUEUnique() {
+		untel.ajouteEnseignement(uml, 0, 10, 0);
+		untel.ajouteEnseignement(java, 0, 20, 0);
+
+		assertEquals(10, untel.heuresPrevuesPourUE(uml));
+		assertEquals(20, untel.heuresPrevuesPourUE(java));
+	}
+
+	@Test
+	public void testHeuresPrevuesPourUEInconnue() {
+		untel.ajouteEnseignement(uml, 0, 10, 0);
+
+		assertEquals(0, untel.heuresPrevuesPourUE(java),
+				"Une UE sans enseignement prévu doit retourner 0");
+	}
+
+	@Test
+	public void testEnSousService() {
+		untel.ajouteEnseignement(uml, 0, 100, 0);
+
+		assertTrue(untel.estEnSousService(),
+				"100h prévues correspondent à un sous-service");
+	}
+
+	
 }
