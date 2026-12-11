@@ -91,4 +91,12 @@ public class ChampollionJUnitTest {
 
 		assertFalse(untel.estEnSousService());
 	}
+
+	@Test
+	public void testResteAPlanifierSansIntervention() {
+		untel.ajouteEnseignement(uml, 10, 0, 0);
+
+		assertEquals(10,
+				untel.resteAPlanifier(uml, TypeIntervention.CM));
+	}
 }
