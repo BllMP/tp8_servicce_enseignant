@@ -78,4 +78,50 @@ public class Enseignant extends Personne {
     public boolean estEnSousService(){
         return heuresPrevues() < 192;
     }
+
+    public int resteAPlanifier(UE ue, TypeIntervention type) {
+        int volumePrevu = 0;
+        int volumePlanifie = 0;
+
+        for (ServicePrevu s : servicePrevus) {
+            if (s.getUe().equals(ue)) {
+                switch (type) {
+                    case CM:
+                        volumePrevu += s.getVolumeCM();
+                        break;
+                    case TD:
+                        volumePrevu += s.getVolumeTD();
+                        break;
+                    case TP:
+                        volumePrevu += s.getVolumeTP();
+                        break;
+                }
+            }
+        }
+
+        for (Intervention i : interventions) {
+            if (!i.getAnnulee()
+                    && i.getUe().equals(ue)
+                    && i.getType() == type) {
+
+                volumePlanifie += i.getDuree();
+            }
+        }
+
+        return volumePrevu - volumePlanifie;
+    }
+
+    public void ajouteIntervention(Intervention intervention) {
+
+        if (intervention.getDuree() >
+                resteAPlanifier(
+                        intervention.getUe(),
+                        intervention.getType())) {
+
+            throw new IllegalArgumentException(
+                    "Volume prévu dépassé");
+        }
+
+        interventions.add(intervention);
+    }
 }
