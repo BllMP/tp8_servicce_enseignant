@@ -1,5 +1,6 @@
 package champollion;
-
+import java.util.ArrayList;
+import java.util.List;
 /**
  * Un enseignant est caractérisé par les informations suivantes : son nom, son adresse email, et son service prévu,
  * et son emploi du temps.
@@ -7,9 +8,10 @@ package champollion;
 public class Enseignant extends Personne {
 
     // TODO : rajouter les autres méthodes présentes dans le diagramme UML
-
+    private List<ServicePrevu> servicePrevus;
     public Enseignant(String nom, String email) {
         super(nom, email);
+        this.servicePrevus = new ArrayList<>();
     }
 
     /**
@@ -22,7 +24,15 @@ public class Enseignant extends Personne {
      */
     public int heuresPrevues() {
         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        double nbrHeureTotal = 0;
+
+        for (ServicePrevu s : servicePrevus ){
+            nbrHeureTotal += s.getVolumeCM() * 1.5;
+            nbrHeureTotal += s.getVolumeTD();
+            nbrHeureTotal += s.getVolumeTP() * 0.75;
+        }
+
+        return (int) Math.round(nbrHeureTotal);
     }
 
     /**
@@ -36,7 +46,18 @@ public class Enseignant extends Personne {
      */
     public int heuresPrevuesPourUE(UE ue) {
         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        double nbrHeureTotal = 0;
+
+        for (ServicePrevu s : servicePrevus ){
+            if(s.getUe().equals(ue)){
+
+            nbrHeureTotal += s.getVolumeCM() * 1.5;
+            nbrHeureTotal += s.getVolumeTD();
+            nbrHeureTotal += s.getVolumeTP() * 0.75;
+            }
+        }
+
+        return (int) Math.round(nbrHeureTotal);
     }
 
     /**
@@ -49,7 +70,7 @@ public class Enseignant extends Personne {
      */
     public void ajouteEnseignement(UE ue, int volumeCM, int volumeTD, int volumeTP) {
         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        servicePrevus.add(new ServicePrevu(ue, volumeCM, volumeTD, volumeTP));
     }
 
 }
