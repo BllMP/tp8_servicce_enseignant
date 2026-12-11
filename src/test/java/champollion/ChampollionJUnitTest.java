@@ -78,5 +78,17 @@ public class ChampollionJUnitTest {
 				"100h prévues correspondent à un sous-service");
 	}
 
-	
+	@Test
+	public void testEstEnSousService() {
+		untel.ajouteEnseignement(uml, 0, 100, 0);
+
+		assertTrue(untel.estEnSousService());
+	}	
+
+	@Test
+	public void testNEstPasEnSousService() {
+		untel.ajouteEnseignement(uml, 0, 200, 0);
+
+		assertFalse(untel.estEnSousService());
+	}
 }
